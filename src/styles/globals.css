@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+
+  body {
+    background-color: #0a0a0f;
+    color: #e0e0e0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* CRT Scanlines Effect */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.15) 2px,
+      rgba(0, 0, 0, 0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* Subtle circuit pattern background */
+  body {
+    background-image:
+      linear-gradient(rgba(0, 255, 136, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 136, 0.02) 1px, transparent 1px),
+      linear-gradient(#0a0a0f, #0a0a0f);
+    background-size: 100px 100px, 100px 100px, 100%;
+  }
+}
+
+@layer components {
+  /* Cyberpunk Button */
+  .btn-cyber {
+    @apply px-6 py-3 font-mono uppercase tracking-widest border-2 border-accent text-accent transition-all duration-200 hover:bg-accent hover:text-background hover:shadow-neon-lg focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background;
+    clip-path: polygon(0 5px, 5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px));
+  }
+
+  .btn-cyber:disabled {
+    @apply opacity-50 cursor-not-allowed hover:bg-transparent hover:text-accent hover:shadow-none;
+  }
+
+  .btn-cyber-secondary {
+    @apply px-6 py-3 font-mono uppercase tracking-widest border-2 border-accent-secondary text-accent-secondary transition-all duration-200 hover:bg-accent-secondary hover:text-background hover:shadow-neon-secondary focus:outline-none focus:ring-2 focus:ring-accent-secondary;
+    clip-path: polygon(0 5px, 5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px));
+  }
+
+  /* Card with cyberpunk style */
+  .card-cyber {
+    @apply bg-card border border-border p-6 transition-all duration-200;
+    clip-path: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .card-cyber:hover {
+    @apply border-accent shadow-neon-lg;
+  }
+
+  /* Glitch text effect */
+  .text-glitch {
+    position: relative;
+    display: inline-block;
+  }
+
+  .text-glitch::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: -2px;
+    width: 100%;
+    height: 100%;
+    color: #ff00ff;
+    opacity: 0.8;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 58%);
+    animation: glitch 0.3s infinite;
+    z-index: -1;
+  }
+
+  .text-glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 2px;
+    width: 100%;
+    height: 100%;
+    color: #00d4ff;
+    opacity: 0.8;
+    clip-path: polygon(0 58%, 100% 45%, 100% 100%, 0 100%);
+    animation: glitch 0.3s infinite reverse;
+    z-index: -1;
+  }
+
+  /* Neon text glow */
+  .text-neon {
+    @apply text-accent drop-shadow-lg;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+
+  .text-neon-secondary {
+    @apply text-accent-secondary;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.3);
+  }
+
+  .text-neon-tertiary {
+    @apply text-accent-tertiary;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+
+  /* Heading styles */
+  .h1-cyber {
+    @apply text-heading-xl font-heading font-black uppercase text-neon;
+    letter-spacing: clamp(0.01em, 0.1em, 0.15em);
+  }
+
+  .h2-cyber {
+    @apply text-heading-lg font-heading font-bold uppercase text-neon;
+    letter-spacing: clamp(0.01em, 0.05em, 0.08em);
+  }
+
+  .h3-cyber {
+    @apply text-heading-sm font-heading font-semibold uppercase text-neon-secondary;
+    letter-spacing: 0.05em;
+  }
+
+  /* Box with neon border */
+  .box-neon {
+    @apply border-2 border-accent p-4;
+    clip-path: polygon(0 4px, 4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px));
+  }
+
+  .box-neon:hover {
+    @apply shadow-neon-lg;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 54%, 56%, 100% {
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+.animate-flicker {
+  animation: flicker 0.15s infinite;
+}
